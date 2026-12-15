@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1880" height="1120" viewBox="0 0 1880 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Claims Learning Platform architecture</title>
+  <desc id="desc">Angular frontend, Keycloak token exchange, Python LangGraph orchestration, Java Spring Boot REST and MCP services, Ollama, PostgreSQL and pgvector.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#526581"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2874c6"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7855c7"/></marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#34835e"/></marker>
+    <style>
+      .title { font: 700 36px Arial, sans-serif; fill: #14243b; }
+      .subtitle { font: 400 18px Arial, sans-serif; fill: #53647b; }
+      .card-title { font: 700 21px Arial, sans-serif; fill: #172b45; }
+      .card-sub { font: 400 15px Arial, sans-serif; fill: #53647b; }
+      .item { font: 400 16px Arial, sans-serif; fill: #263b55; }
+      .small { font: 400 14px Arial, sans-serif; fill: #53647b; }
+      .edge-label { font: 600 14px Arial, sans-serif; fill: #344760; }
+      .note-title { font: 700 17px Arial, sans-serif; fill: #563c9c; }
+      .note { font: 400 15px Arial, sans-serif; fill: #44396a; }
+    </style>
+  </defs>
+  <rect width="1880" height="1120" fill="#f5f8fc"/>
+  <text x="64" y="62" class="title">Claims Learning Platform</text>
+  <text x="64" y="94" class="subtitle">Local, human-reviewed insurance claims workflow · synthetic data · educational prototype</text>
+
+  <g>
+    <rect x="60" y="320" width="300" height="220" rx="18" fill="#fff" stroke="#9bb5d3" stroke-width="2"/>
+    <rect x="60" y="320" width="300" height="12" rx="6" fill="#2874c6"/>
+    <text x="86" y="370" class="card-title">Angular frontend</text>
+    <text x="86" y="398" class="card-sub">TypeScript · Angular CLI</text>
+    <text x="86" y="443" class="item">Customer claim intake</text>
+    <text x="86" y="474" class="item">Claim status and AI chat</text>
+    <text x="86" y="505" class="item">Adjuster review screen</text>
+  </g>
+  <g>
+    <rect x="450" y="120" width="330" height="220" rx="18" fill="#fff" stroke="#d7b85c" stroke-width="2"/>
+    <rect x="450" y="120" width="330" height="12" rx="6" fill="#d5a928"/>
+    <text x="476" y="170" class="card-title">Keycloak</text>
+    <text x="476" y="198" class="card-sub">OIDC identity provider</text>
+    <text x="476" y="243" class="item">Users, roles, service clients</text>
+    <text x="476" y="274" class="item">Token exchange to claims-mcp</text>
+    <text x="476" y="308" class="small">Docker Compose</text>
+  </g>
+  <g>
+    <rect x="900" y="270" width="420" height="330" rx="18" fill="#fff" stroke="#aa96df" stroke-width="2"/>
+    <rect x="900" y="270" width="420" height="12" rx="6" fill="#7855c7"/>
+    <text x="926" y="320" class="card-title">Python Agent API</text>
+    <text x="926" y="348" class="card-sub">FastAPI · authenticated AI entry point</text>
+    <rect x="926" y="378" width="368" height="54" rx="10" fill="#f3effb"/>
+    <text x="944" y="412" class="item">LangGraph — workflow and state</text>
+    <rect x="926" y="445" width="368" height="54" rx="10" fill="#f3effb"/>
+    <text x="944" y="479" class="item">LangChain — model, retrieval, tools</text>
+    <text x="926" y="541" class="small">Registered tools · scoped user context</text>
+    <text x="926" y="567" class="small">Pause for authorized human review</text>
+  </g>
+  <g>
+    <rect x="1460" y="270" width="360" height="330" rx="18" fill="#fff" stroke="#77b99a" stroke-width="2"/>
+    <rect x="1460" y="270" width="360" height="12" rx="6" fill="#34835e"/>
+    <text x="1486" y="320" class="card-title">Java Claims API</text>
+    <text x="1486" y="348" class="card-sub">Spring Boot · Spring Security</text>
+    <rect x="1486" y="378" width="308" height="54" rx="10" fill="#edf7f1"/>
+    <text x="1504" y="412" class="item">REST API for the frontend</text>
+    <rect x="1486" y="445" width="308" height="54" rx="10" fill="#edf7f1"/>
+    <text x="1504" y="479" class="item">MCP server for agent tools</text>
+    <text x="1486" y="541" class="small">Shared domain services and rules</text>
+    <text x="1486" y="567" class="small">Final authority for data access</text>
+  </g>
+  <g>
+    <rect x="450" y="760" width="330" height="170" rx="18" fill="#fffaf0" stroke="#d7b85c" stroke-width="2"/>
+    <text x="476" y="808" class="card-title">Identity controls</text>
+    <text x="476" y="840" class="item">Customer and adjuster roles</text>
+    <text x="476" y="871" class="item">Audience and scope checks</text>
+    <text x="476" y="902" class="small">No credentials in prompts or logs</text>
+  </g>
+  <g>
+    <rect x="900" y="690" width="420" height="160" rx="18" fill="#f5f1fc" stroke="#aa96df" stroke-width="2"/>
+    <text x="926" y="738" class="card-title">Ollama</text>
+    <text x="926" y="770" class="card-sub">Local model runtime</text>
+    <text x="926" y="808" class="item">Chat model and embeddings</text>
+    <text x="926" y="835" class="small">Configured and evaluated locally</text>
+  </g>
+  <g>
+    <rect x="900" y="900" width="420" height="150" rx="18" fill="#f5f1fc" stroke="#aa96df" stroke-width="2"/>
+    <text x="926" y="946" class="card-title">RAG knowledge index</text>
+    <text x="926" y="978" class="card-sub">Versioned public reference documents</text>
+    <text x="926" y="1014" class="item">pgvector · separate data role</text>
+  </g>
+  <g>
+    <rect x="1460" y="700" width="360" height="190" rx="18" fill="#edf7f1" stroke="#77b99a" stroke-width="2"/>
+    <text x="1486" y="748" class="card-title">PostgreSQL</text>
+    <text x="1486" y="780" class="card-sub">Operational system of record</text>
+    <text x="1486" y="820" class="item">Synthetic policies and claims</text>
+    <text x="1486" y="852" class="small">Java-only access to domain tables</text>
+  </g>
+
+  <path d="M 360 365 C 405 320, 420 265, 450 250" fill="none" stroke="#526581" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="365" y="295" class="edge-label">OIDC login</text>
+  <text x="365" y="314" class="small">Authorization Code + PKCE</text>
+
+  <path d="M 360 445 C 530 445, 700 475, 900 475" fill="none" stroke="#2874c6" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="535" y="428" class="edge-label">User token · aud=agent-api</text>
+
+  <path d="M 360 515 C 420 650, 1140 650, 1320 650 C 1390 650, 1510 625, 1620 600" fill="none" stroke="#2874c6" stroke-width="3" marker-end="url(#arrow-blue)"/>
+  <text x="600" y="638" class="edge-label">User token · aud=claims-api · REST</text>
+
+  <path d="M 900 310 C 850 275, 815 250, 780 245" fill="none" stroke="#d5a928" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="786" y="220" class="edge-label">Token exchange request</text>
+  <path d="M 780 285 C 825 320, 860 340, 900 355" fill="none" stroke="#d5a928" stroke-width="3" marker-end="url(#arrow)"/>
+  <text x="790" y="340" class="small">Exchanged token</text>
+  <text x="790" y="359" class="small">aud=claims-mcp</text>
+
+  <path d="M 1320 420 L 1460 420" fill="none" stroke="#7855c7" stroke-width="4" marker-end="url(#arrow-purple)"/>
+  <text x="1328" y="396" class="edge-label">MCP / HTTP</text>
+  <text x="1328" y="444" class="small">scoped token</text>
+
+  <path d="M 1080 600 L 1080 690" fill="none" stroke="#7855c7" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <text x="1095" y="652" class="edge-label">Chat + embeddings</text>
+  <path d="M 940 600 C 860 700, 835 820, 900 945" fill="none" stroke="#7855c7" stroke-width="3" marker-end="url(#arrow-purple)"/>
+  <text x="800" y="785" class="edge-label">Retrieve cited</text>
+  <text x="800" y="804" class="edge-label">knowledge</text>
+
+  <path d="M 1640 600 L 1640 700" fill="none" stroke="#34835e" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <text x="1655" y="656" class="edge-label">Domain services</text>
+
+  <rect x="60" y="990" width="720" height="72" rx="12" fill="#f1edfb" stroke="#c5b7e9" stroke-width="1.5"/>
+  <text x="82" y="1019" class="note-title">Token exchange boundary</text>
+  <text x="82" y="1045" class="note">Python exchanges the user token for a narrowly scoped claims-mcp token.</text>
+</svg>
