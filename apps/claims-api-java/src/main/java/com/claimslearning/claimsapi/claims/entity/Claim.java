@@ -1,4 +1,4 @@
-package com.claimslearning.claimsapi.claims;
+package com.claimslearning.claimsapi.claims.entity;
 
 import jakarta.persistence.*;
 import java.time.Instant;

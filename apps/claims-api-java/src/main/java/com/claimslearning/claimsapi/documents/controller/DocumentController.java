@@ -1,5 +1,7 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.controller;
 
+import com.claimslearning.claimsapi.documents.dto.DocumentResponse;
+import com.claimslearning.claimsapi.documents.service.DocumentService;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

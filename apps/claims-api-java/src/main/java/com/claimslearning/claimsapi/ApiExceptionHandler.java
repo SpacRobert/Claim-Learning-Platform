@@ -1,8 +1,8 @@
 package com.claimslearning.claimsapi;
 
-import com.claimslearning.claimsapi.claims.ClaimNotFoundException;
-import com.claimslearning.claimsapi.documents.DocumentNotFoundException;
-import com.claimslearning.claimsapi.documents.InvalidDocumentException;
+import com.claimslearning.claimsapi.claims.exception.ClaimNotFoundException;
+import com.claimslearning.claimsapi.documents.exception.DocumentNotFoundException;
+import com.claimslearning.claimsapi.documents.exception.InvalidDocumentException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;

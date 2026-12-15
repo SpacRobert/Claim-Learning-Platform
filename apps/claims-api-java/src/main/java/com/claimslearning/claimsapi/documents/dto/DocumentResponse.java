@@ -1,5 +1,6 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.dto;
 
+import com.claimslearning.claimsapi.documents.entity.ClaimDocument;
 import java.time.Instant;
 import java.util.UUID;
 

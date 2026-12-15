@@ -1,5 +1,8 @@
-package com.claimslearning.claimsapi.claims;
+package com.claimslearning.claimsapi.claims.dto;
 
+import com.claimslearning.claimsapi.claims.entity.Claim;
+import com.claimslearning.claimsapi.claims.entity.ClaimStatus;
+import com.claimslearning.claimsapi.claims.entity.ClaimType;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.UUID;

@@ -1,5 +1,8 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.storage.impl;
 
+import com.claimslearning.claimsapi.documents.exception.InvalidDocumentException;
+import com.claimslearning.claimsapi.documents.storage.DocumentStorage;
+import com.claimslearning.claimsapi.documents.storage.StoredDocument;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -14,7 +17,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @Service
-public class LocalDocumentStorage {
+public class LocalDocumentStorage implements DocumentStorage {
     private static final long MAX_BYTES = 10L * 1024 * 1024;
     private static final Map<String, String> ALLOWED_TYPES = Map.of(
             ".pdf", "application/pdf", ".jpg", "image/jpeg",

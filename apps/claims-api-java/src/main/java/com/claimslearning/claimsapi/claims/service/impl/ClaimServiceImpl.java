@@ -1,14 +1,21 @@
-package com.claimslearning.claimsapi.claims;
+package com.claimslearning.claimsapi.claims.service.impl;
 
+import com.claimslearning.claimsapi.claims.entity.Claim;
+import com.claimslearning.claimsapi.claims.entity.ClaimStatus;
+import com.claimslearning.claimsapi.claims.dto.ClaimResponse;
+import com.claimslearning.claimsapi.claims.dto.CreateClaimRequest;
+import com.claimslearning.claimsapi.claims.exception.ClaimNotFoundException;
+import com.claimslearning.claimsapi.claims.repository.ClaimRepository;
+import com.claimslearning.claimsapi.claims.service.ClaimService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.Instant;
 import java.util.UUID;
 
 @Service
-public class ClaimService {
+public class ClaimServiceImpl implements ClaimService {
     private final ClaimRepository claims;
-    public ClaimService(ClaimRepository claims) { this.claims = claims; }
+    public ClaimServiceImpl(ClaimRepository claims) { this.claims = claims; }
 
     @Transactional
     public ClaimResponse create(CreateClaimRequest request) {

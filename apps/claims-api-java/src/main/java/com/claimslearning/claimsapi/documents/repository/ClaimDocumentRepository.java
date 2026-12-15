@@ -1,4 +1,5 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.repository;
+import com.claimslearning.claimsapi.documents.entity.ClaimDocument;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.UUID;

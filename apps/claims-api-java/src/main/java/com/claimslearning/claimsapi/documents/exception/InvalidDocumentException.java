@@ -1,4 +1,4 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.exception;
 public class InvalidDocumentException extends RuntimeException {
     public InvalidDocumentException(String message) { super(message); }
     public InvalidDocumentException(String message, Throwable cause) { super(message, cause); }

@@ -1,5 +1,6 @@
-package com.claimslearning.claimsapi.claims;
+package com.claimslearning.claimsapi.claims.dto;
 
+import com.claimslearning.claimsapi.claims.entity.ClaimType;
 import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 

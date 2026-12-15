@@ -1,6 +1,7 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.entity;
 
-import com.claimslearning.claimsapi.claims.Claim;
+import com.claimslearning.claimsapi.claims.entity.Claim;
+import com.claimslearning.claimsapi.documents.storage.StoredDocument;
 import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;

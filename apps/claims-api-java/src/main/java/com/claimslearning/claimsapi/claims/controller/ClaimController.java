@@ -1,5 +1,8 @@
-package com.claimslearning.claimsapi.claims;
+package com.claimslearning.claimsapi.claims.controller;
 
+import com.claimslearning.claimsapi.claims.dto.ClaimResponse;
+import com.claimslearning.claimsapi.claims.dto.CreateClaimRequest;
+import com.claimslearning.claimsapi.claims.service.ClaimService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

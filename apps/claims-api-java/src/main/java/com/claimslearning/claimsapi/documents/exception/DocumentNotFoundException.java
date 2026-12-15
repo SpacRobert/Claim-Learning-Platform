@@ -1,4 +1,4 @@
-package com.claimslearning.claimsapi.documents;
+package com.claimslearning.claimsapi.documents.exception;
 
 import java.util.UUID;
 
