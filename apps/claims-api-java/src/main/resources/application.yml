@@ -1,6 +1,22 @@
 server:
   port: 8081
-
 spring:
   application:
     name: claims-api-java
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/claims_learning}
+    username: ${DB_USERNAME:claims_app}
+    password: ${DB_PASSWORD:claims_app_dev}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+claims:
+  documents:
+    storage-path: ${CLAIM_DOCUMENTS_STORAGE_PATH:./.local-data/documents}

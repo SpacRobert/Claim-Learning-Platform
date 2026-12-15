@@ -24,3 +24,5 @@
 **/*.egg-info/
 /docs/
 /infra/
+# Local claims API uploads
+apps/claims-api-java/.local-data/

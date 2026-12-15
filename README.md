@@ -4,7 +4,7 @@ An educational, interview-focused project for learning how insurance claims work
 
 The project is inspired by publicly available information about the customer-facing claims process at UNIQA Romania. It is an independent learning project, is not affiliated with UNIQA, and uses synthetic data only. It does not reproduce UNIQA's internal systems or claim-handling procedures.
 
-> **Project status:** Initial project shells are in place. The domain workflow, database, authentication, MCP, Ollama, RAG, and agent orchestration are still planned.
+> **Project status:** Java claim intake, PostgreSQL persistence, and local document intake are implemented. Authentication, MCP, Ollama, RAG, and agent orchestration remain planned.
 
 ## What the application will do
 
@@ -112,13 +112,21 @@ Claims_Learning_Platform/
 
 ### Java API
 
+Start PostgreSQL first:
+
+```bash
+docker compose -f apps/claims-api-java/compose.yml up -d
+```
+
+Then run the API:
+
 ```bash
 cd apps/claims-api-java
 mvn test
 mvn spring-boot:run
 ```
 
-The Java application starts on port `8081`. It has no business endpoints yet.
+The API starts on port `8081`, persists claims and document metadata in PostgreSQL, and stores uploaded file bytes locally under `apps/claims-api-java/.local-data/documents`.
 
 ### Python API
 
@@ -148,7 +156,7 @@ PostgreSQL, Keycloak, MCP, Ollama, and RAG are intentionally introduced in later
 
 1. **Insurance domain:** map the customer-facing CASCO claim process, actors, terms, documents, and known unknowns.
 2. **Requirements and architecture:** document user stories, domain model, claim lifecycle, API contracts, and trust boundaries.
-3. **Java backend:** implement the first REST endpoints, validation, PostgreSQL persistence, migrations, and domain tests.
+3. **Java backend:** initial claim intake, validation, PostgreSQL persistence, migrations, and local document upload are implemented; expand the workflow and add tests in follow-up tasks.
 4. **Identity and security:** run Keycloak locally, configure users and roles, secure Java endpoints, then validate JWTs in Python.
 5. **MCP:** expose a small set of Java tools through shared domain services and test authorization on every tool call.
 6. **Python workflow:** connect FastAPI to Ollama and implement a deterministic LangGraph workflow before adding model decisions.
@@ -167,3 +175,12 @@ PostgreSQL, Keycloak, MCP, Ollama, and RAG are intentionally introduced in later
 - [OAuth 2.0 Token Exchange, RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
 
+## Run from IntelliJ IDEA
+
+Open the repository root (`Claims_Learning_Platform`) in IntelliJ IDEA. The shared run configurations in `.run/` provide three entries in the Run selector:
+
+- **Claims API Java** — runs `spring-boot:run` from `apps/claims-api-java` using the Maven project and a configured JDK 21+.
+- **Agent API Python** — runs Uvicorn from `apps/agent-api-python` on port `8000`. Create the app's `.venv` and install its dependencies first, following the Python steps above. If IntelliJ asks for a Python interpreter, select `apps/agent-api-python/.venv/bin/python`.
+- **Frontend Angular** — runs the `start` npm script from `apps/frontend-angular` on port `4200`. Install dependencies there with `npm ci` first.
+
+The Java and Angular configurations are shared with Git. The Python configuration points to the local virtual environment, which remains ignored by Git; after cloning, create it using the documented Python setup steps before running it.
