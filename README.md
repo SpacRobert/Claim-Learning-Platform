@@ -4,7 +4,7 @@ An educational, interview-focused project for learning how insurance claims work
 
 The project is inspired by publicly available information about the customer-facing claims process at UNIQA Romania. It is an independent learning project, is not affiliated with UNIQA, and uses synthetic data only. It does not reproduce UNIQA's internal systems or claim-handling procedures.
 
-> **Project status:** Java claim intake, PostgreSQL persistence, and local document intake are implemented. Authentication, MCP, Ollama, RAG, and agent orchestration remain planned.
+> **Project status:** Java claim intake, PostgreSQL persistence, and local document intake are implemented. Requests currently run without authentication so we can build and learn the AI flow first. Keycloak and API security are deferred until after the AI/MCP implementation.
 
 ## What the application will do
 
@@ -112,21 +112,21 @@ Claims_Learning_Platform/
 
 ### Java API
 
-Start PostgreSQL first:
+Copy `.env.example` to `.env` in the repository root and set `DB_PASSWORD`. Start PostgreSQL:
 
 ```bash
-docker compose -f apps/claims-api-java/compose.yml up -d
+docker compose --env-file .env -f apps/claims-api-java/compose.yml up -d
 ```
 
-Then run the API:
+Start the API from IntelliJ after setting `DB_PASSWORD` in the run configuration, or from a terminal:
 
 ```bash
 cd apps/claims-api-java
-mvn test
+export DB_PASSWORD="$(grep '^DB_PASSWORD=' ../../.env | cut -d= -f2-)"
 mvn spring-boot:run
 ```
 
-The API starts on port `8081`, persists claims and document metadata in PostgreSQL, and stores uploaded file bytes locally under `apps/claims-api-java/.local-data/documents`.
+The Java API listens on `http://localhost:8081`. Its claim and document endpoints currently accept requests without an Authorization header. All callers share the local demo data; there is no user-level access isolation in this stage. Use synthetic data only.
 
 ### Python API
 
@@ -138,7 +138,7 @@ python -m pip install -e '.[dev]'
 uvicorn app.main:app --reload --port 8000
 ```
 
-The Python shell exposes `GET /health` and the interactive docs at `/docs`.
+The Python shell exposes `GET /health` and the interactive docs at `/docs`. Authentication is not enabled in this learning stage.
 
 ### Angular frontend
 
@@ -150,14 +150,14 @@ npm start
 
 The Angular development server starts on port `4200`.
 
-PostgreSQL, Keycloak, MCP, Ollama, and RAG are intentionally introduced in later steps.
+PostgreSQL runs locally in Docker. Keycloak, MCP, Ollama, RAG, and authentication are introduced in later steps.
 
 ## Learning roadmap
 
 1. **Insurance domain:** map the customer-facing CASCO claim process, actors, terms, documents, and known unknowns.
 2. **Requirements and architecture:** document user stories, domain model, claim lifecycle, API contracts, and trust boundaries.
 3. **Java backend:** initial claim intake, validation, PostgreSQL persistence, migrations, and local document upload are implemented; expand the workflow and add tests in follow-up tasks.
-4. **Identity and security:** run Keycloak locally, configure users and roles, secure Java endpoints, then validate JWTs in Python.
+4. **Identity and security:** configure Keycloak, secure Java endpoints, and validate tokens in Python after the AI/MCP flow is in place.
 5. **MCP:** expose a small set of Java tools through shared domain services and test authorization on every tool call.
 6. **Python workflow:** connect FastAPI to Ollama and implement a deterministic LangGraph workflow before adding model decisions.
 7. **RAG:** ingest selected public reference documents, version them, retrieve relevant passages, and return source citations.

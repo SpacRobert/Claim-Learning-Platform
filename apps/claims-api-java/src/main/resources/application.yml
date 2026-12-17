@@ -1,12 +1,13 @@
 server:
   port: 8081
+  address: ${SERVER_ADDRESS:127.0.0.1}
 spring:
   application:
     name: claims-api-java
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/claims_learning}
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/claims_learning}
     username: ${DB_USERNAME:claims_app}
-    password: ${DB_PASSWORD:claims_app_dev}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:

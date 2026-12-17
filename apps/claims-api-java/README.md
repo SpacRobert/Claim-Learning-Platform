@@ -1,20 +1,28 @@
 # Java Claims API
 
-Spring Boot API for the educational claims intake workflow. This milestone adds PostgreSQL persistence, database migrations, claim registration, and local document intake. Authentication is intentionally not configured; use synthetic learning data only.
+Spring Boot API for the educational claims intake workflow. This milestone adds PostgreSQL persistence, database migrations, claim registration, and local document intake. Authentication is intentionally deferred so the API can be called without a token while we build the AI flow. All requests currently share the local demo data; there is no per-user access isolation. Use synthetic learning data only.
 
 ## Start PostgreSQL
 
-From the repository root:
+From the repository root, copy `.env.example` to `.env` and set `DB_PASSWORD`. Then start PostgreSQL:
 
 ```bash
-docker compose -f apps/claims-api-java/compose.yml up -d
+docker compose --env-file .env -f apps/claims-api-java/compose.yml up -d
 ```
 
-The local database listens on localhost:5432. The Compose credentials are for local development only.
+The local database listens on localhost:5433. The Compose credentials are for local development only.
 
 ## Start the API
 
-From the repository root, select Claims API Java in IntelliJ and press Run, or run:
+Set `DB_PASSWORD` in the IntelliJ run configuration to the same value as in `.env`. For a terminal run from the repository root:
+
+```bash
+cd apps/claims-api-java
+export DB_PASSWORD="$(grep '^DB_PASSWORD=' ../../.env | cut -d= -f2-)"
+mvn spring-boot:run
+```
+
+Or select Claims API Java in IntelliJ and press Run.
 
 ```bash
 cd apps/claims-api-java
@@ -59,11 +67,11 @@ Read one document's metadata with GET /api/v1/claims/{claimId}/documents/{docume
 Stop PostgreSQL but keep data:
 
 ```bash
-docker compose -f apps/claims-api-java/compose.yml down
+docker compose --env-file .env -f apps/claims-api-java/compose.yml down
 ```
 
 Remove the local database volume only when you intentionally want to reset the learning database:
 
 ```bash
-docker compose -f apps/claims-api-java/compose.yml down -v
+docker compose --env-file .env -f apps/claims-api-java/compose.yml down -v
 ```

@@ -11,6 +11,8 @@ public class Claim {
     @Id private UUID id;
     @Column(name = "claim_reference", nullable = false, unique = true, length = 20)
     private String claimReference;
+    @Column(name = "owner_subject", nullable = false, length = 255)
+    private String ownerSubject;
     @Column(name = "policy_number", nullable = false, length = 50)
     private String policyNumber;
     @Column(name = "claimant_name", nullable = false, length = 150)
@@ -30,11 +32,12 @@ public class Claim {
 
     protected Claim() {}
 
-    public Claim(UUID id, String claimReference, String policyNumber, String claimantName,
+    public Claim(UUID id, String claimReference, String ownerSubject, String policyNumber, String claimantName,
                  ClaimType claimType, LocalDate incidentDate, String incidentDescription,
                  ClaimStatus status, Instant createdAt) {
         this.id = id;
         this.claimReference = claimReference;
+        this.ownerSubject = ownerSubject;
         this.policyNumber = policyNumber;
         this.claimantName = claimantName;
         this.claimType = claimType;
@@ -46,6 +49,7 @@ public class Claim {
 
     public UUID getId() { return id; }
     public String getClaimReference() { return claimReference; }
+    public String getOwnerSubject() { return ownerSubject; }
     public String getPolicyNumber() { return policyNumber; }
     public String getClaimantName() { return claimantName; }
     public ClaimType getClaimType() { return claimType; }

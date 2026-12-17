@@ -21,7 +21,7 @@ public class ClaimServiceImpl implements ClaimService {
     public ClaimResponse create(CreateClaimRequest request) {
         UUID id = UUID.randomUUID();
         String reference = "CLM-" + id.toString().substring(0, 8).toUpperCase();
-        Claim claim = new Claim(id, reference, request.policyNumber().trim(),
+        Claim claim = new Claim(id, reference, "anonymous-demo-user", request.policyNumber().trim(),
                 request.claimantName().trim(), request.claimType(), request.incidentDate(),
                 request.incidentDescription().trim(), ClaimStatus.RECEIVED, Instant.now());
         return ClaimResponse.from(claims.save(claim));
