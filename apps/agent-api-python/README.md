@@ -76,10 +76,10 @@ The server, not the client, loads and appends the conversation history. An unkno
 ## Request flow
 
 1. FastAPI validates `conversation_id` and `message` in `ChatRequest`.
-2. The route creates a conversation ID or loads the existing ordered history from `InMemoryConversationStore`.
-3. The route appends the new user message to a request-local copy of the history and calls `OllamaClient`.
-4. The adapter sends all those messages to Ollama using the configured model and timeout.
-5. After a successful model response, the store appends the user and assistant messages as one turn.
-6. FastAPI returns the conversation ID, answer, and model in `ChatResponse`.
+2. The route passes the request values to `ChatService`.
+3. `ChatService` creates a conversation ID or loads the existing ordered history from `InMemoryConversationStore`.
+4. The service appends the new user message to the history and calls `OllamaClient`.
+5. After a successful model response, the service saves the user and assistant messages as one turn.
+6. The route maps application/client errors to HTTP status codes and returns `ChatResponse`.
 
-The Ollama adapter remains separate from the API and conversation store. This keeps the HTTP contract, conversation state, and model-specific call in distinct places. History is currently unbounded and in-memory; durable storage and context-window management are later tasks.
+`router.py` handles HTTP concerns, `ChatService` coordinates the chat use case, `InMemoryConversationStore` owns conversation state, and `OllamaClient` handles the Ollama HTTP protocol. History is currently unbounded and in-memory; durable storage and context-window management are later tasks.

@@ -7,34 +7,32 @@ from app.chat.ollama_client import (
     OllamaResponseError,
     OllamaTimeoutError,
 )
-from app.chat.schemas import ChatMessage, ChatRequest, ChatResponse
+from app.chat.schemas import ChatRequest, ChatResponse
+from app.chat.service import ChatService, ConversationNotFoundError
 from app.core.settings import settings
 
 router = APIRouter(prefix="/api/v1/chat", tags=["chat"])
-ollama_client = OllamaClient(settings)
 conversation_store = InMemoryConversationStore()
+ollama_client = OllamaClient(settings)
+chat_service = ChatService(
+    conversation_store=conversation_store,
+    ollama_client=ollama_client,
+    model_name=settings.ollama_model,
+)
 
 
 @router.post("", response_model=ChatResponse)
 async def chat(request: ChatRequest) -> ChatResponse:
-    if request.conversation_id is None:
-        conversation_id = conversation_store.create_conversation()
-        history: list[ChatMessage] = []
-    else:
-        conversation_id = request.conversation_id
-        stored_messages = conversation_store.get_messages(conversation_id)
-        if stored_messages is None:
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Conversation not found.",
-            )
-        history = stored_messages
-
-    user_message = ChatMessage(role="user", content=request.message)
-    messages = [*history, user_message]
-
     try:
-        answer = await ollama_client.chat(messages)
+        result = await chat_service.send_message(
+            conversation_id=request.conversation_id,
+            message=request.message,
+        )
+    except ConversationNotFoundError as error:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Conversation not found.",
+        ) from error
     except OllamaConnectionError as error:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -51,11 +49,8 @@ async def chat(request: ChatRequest) -> ChatResponse:
             detail="The local language model returned an invalid response.",
         ) from error
 
-    assistant_message = ChatMessage(role="assistant", content=answer)
-    conversation_store.append_turn(conversation_id, user_message, assistant_message)
-
     return ChatResponse(
-        conversation_id=conversation_id,
-        response=answer,
-        model=settings.ollama_model,
+        conversation_id=result.conversation_id,
+        response=result.response,
+        model=result.model,
     )
