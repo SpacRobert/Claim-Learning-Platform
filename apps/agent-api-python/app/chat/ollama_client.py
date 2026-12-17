@@ -1,5 +1,6 @@
 import httpx
 
+from app.chat.schemas import ChatMessage
 from app.core.settings import Settings
 
 
@@ -19,11 +20,11 @@ class OllamaClient:
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
 
-    async def chat(self, message: str) -> str:
+    async def chat(self, messages: list[ChatMessage]) -> str:
         url = f"{self._settings.ollama_base_url}/api/chat"
         payload = {
             "model": self._settings.ollama_model,
-            "messages": [{"role": "user", "content": message}],
+            "messages": [message.model_dump() for message in messages],
             "stream": False,
         }
 
