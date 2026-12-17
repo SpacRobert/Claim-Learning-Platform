@@ -6,6 +6,9 @@
     <option name="PARENT_ENVS" value="true" />
     <envs>
       <env name="PYTHONUNBUFFERED" value="1" />
+      <env name="OLLAMA_BASE_URL" value="http://localhost:11434" />
+      <env name="OLLAMA_MODEL" value="llama3:latest" />
+      <env name="OLLAMA_TIMEOUT_SECONDS" value="60" />
     </envs>
     <option name="SDK_HOME" value="$PROJECT_DIR$/apps/agent-api-python/.venv/bin/python" />
     <option name="SDK_NAME" value="Python 3.11 (Claims_Learning_Platform)" />

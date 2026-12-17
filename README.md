@@ -138,7 +138,7 @@ python -m pip install -e '.[dev]'
 uvicorn app.main:app --reload --port 8000
 ```
 
-The Python shell exposes `GET /health` and the interactive docs at `/docs`. Authentication is not enabled in this learning stage.
+The Python service exposes `GET /health` and `POST /api/v1/chat`. The chat endpoint calls a local Ollama model directly; configure it with `OLLAMA_BASE_URL`, `OLLAMA_MODEL`, and `OLLAMA_TIMEOUT_SECONDS`. Authentication is not enabled in this learning stage.
 
 ### Angular frontend
 
@@ -150,7 +150,7 @@ npm start
 
 The Angular development server starts on port `4200`.
 
-PostgreSQL runs locally in Docker. Keycloak, MCP, Ollama, RAG, and authentication are introduced in later steps.
+PostgreSQL runs locally in Docker. Keycloak, MCP, RAG, and authentication are introduced in later steps. Ollama must be running locally for the chat endpoint.
 
 ## Learning roadmap
 
